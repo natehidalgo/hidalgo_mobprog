@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hidalgo_mobprog/constants.dart';
@@ -7,19 +8,22 @@ import 'package:hidalgo_mobprog/widgets/profile_avatar.dart';
 import 'package:hidalgo_mobprog/widgets/like_button.dart';
 import 'package:hidalgo_mobprog/widgets/comment_button.dart';
 
-
 class NewsfeedCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final bool? hasImage;
+  final String avatarPath;
+  final String? postImagePath;
 
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
+    required this.avatarPath,
+    this.postImagePath,
     this.numOfLikes,
     this.hasImage,
   });
@@ -41,7 +45,10 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const ProfileAvatar(radius: 20),
+                ProfileAvatar(
+                  radius: 20,
+                  imagePath: avatarPath,
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,9 +93,9 @@ class NewsfeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             // Post Image
-            if (hasImage == true)
-              const PostImage(
-                imagePath: 'assets/images/iron_man.jpg',
+            if (hasImage == true && postImagePath != null)
+              PostImage(
+                imagePath: postImagePath,
               ),
 
             Row(
@@ -102,7 +109,7 @@ class NewsfeedCard extends StatelessWidget {
                 ),
                 CommentButton(
                   onPressed: () {
-                  // Comment button action
+                    // Comment button action
                   },
                 ),
                 TextButton.icon(
@@ -122,7 +129,10 @@ class NewsfeedCard extends StatelessWidget {
 
             Row(
               children: [
-                const ProfileAvatar(radius: 15),
+                ProfileAvatar(
+                  radius: 15,
+                  imagePath: avatarPath,
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
