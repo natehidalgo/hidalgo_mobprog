@@ -1,10 +1,9 @@
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hidalgo_mobprog/constants.dart';
 import 'package:hidalgo_mobprog/screens/newsfeed_screen.dart';
 import 'package:hidalgo_mobprog/widgets/custom_text.dart';
-
+import 'package:hidalgo_mobprog/screens/notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -31,7 +30,11 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _selectedIndex == 0
+              ? 'Facebook'
+              : _selectedIndex == 1
+                  ? 'Notifications'
+                  : 'Profile',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -40,20 +43,20 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       body: PageView(
-        controller: _pageController,
-        children: const <Widget>[
-          NewsfeedScreen(),
-          Center(
-            child: Text('Notifications'),
-          ),
-        ],
-        onPageChanged: (page) {
-          setState(() {
-            _selectedIndex = page;
-          });
-        },
-      ),
-
+  controller: _pageController,
+  children: <Widget>[
+    const NewsfeedScreen(),
+    const NotificationScreen(),
+    const Center(
+      child: Text('Profile'),
+    ),
+  ],
+  onPageChanged: (page) {
+    setState(() {
+      _selectedIndex = page;
+    });
+  },
+),
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
@@ -66,6 +69,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,

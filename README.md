@@ -1,7 +1,7 @@
-# Hidalgo Mobile Programming – Facebook Newsfeed
+# Connect – Social Media Application
 
 ## Project Description
-This project is a Flutter-based Facebook-style newsfeed application. It displays sample posts with user profile pictures, post content, images, likes, comments, and sharing options.
+This project is a Flutter-based social media application called Connect. It displays a newsfeed with sample posts, user profile pictures, post content, images, likes, comments, and notifications. It also includes Home, Notifications, and Profile navigation tabs.
 
 ## Implemented Enhancements
 
@@ -32,6 +32,18 @@ The image was integrated by creating a separate `PostImage` widget. This widget 
 The `hasImage` property in `NewsfeedCard` determines whether the image should appear. If the value is true, the `PostImage` widget is displayed with the specified image path. Otherwise, the image widget is not included in the layout.
 
 This approach allows different posts to have images or remain text-only without requiring separate newsfeed card designs.
+
+## Lab Activity 2A: Discussion
+
+### 1. How did you manage to do the posts and notifications efficiently?
+
+I managed the posts by creating reusable widgets and organizing the post information properly. I added 10 sample posts with different users, post contents, dates, likes, and image conditions. For the notifications, I created a separate `NotificationWidget` and used `ListView.builder` to display 20 notifications. This made the code more organized and easier to manage because I did not need to create each notification manually.
+
+### 2. How did you accomplish the enhancements? What challenges did you encounter, and how did you address them?
+
+I accomplished the enhancements by updating the color palette in `constants.dart`, making the AppBar title change depending on the selected navigation tab, adding a Profile tab, and connecting the Notifications tab to its own screen. I also changed the application name to Connect.
+
+One challenge I encountered was making sure that the different screens worked properly with the bottom navigation bar. I addressed this by using `PageView` and `PageController` to connect the pages with their corresponding navigation items. I also encountered some analyzer warnings, such as deprecated imports and unnecessary `const` keywords. I fixed them by updating the imports and adjusting the code. After making the changes, I used `flutter analyze` to check the project and make sure there were no remaining issues.
 
 ## Project Assets
 
