@@ -45,6 +45,22 @@ I accomplished the enhancements by updating the color palette in `constants.dart
 
 One challenge I encountered was making sure that the different screens worked properly with the bottom navigation bar. I addressed this by using `PageView` and `PageController` to connect the pages with their corresponding navigation items. I also encountered some analyzer warnings, such as deprecated imports and unnecessary `const` keywords. I fixed them by updating the imports and adjusting the code. After making the changes, I used `flutter analyze` to check the project and make sure there were no remaining issues.
 
+## Lab Activity 3A: Discussion
+
+### 1. How did you integrate the widgets into another screen?
+
+I integrated the reusable widgets into the Profile screen to make the application more organized and consistent. I reused the `PostCard` widget to display posts in the Posts tab. I also created a reusable `CustomInfo` widget to display personal information such as Work, Education, Location, and Relationship in the About tab. For the Photos tab, I used `GridView.builder` to display multiple images in a grid layout.
+
+I also reused the `ProfileAvatar` widget in the Notifications screen to display the profile pictures of users. This helped me avoid writing the same widget code repeatedly and made it easier to maintain the application.
+
+### 2. What challenges did you encounter, and how did you address them?
+
+One challenge I encountered was renaming and reusing the existing newsfeed card widget. I had to make sure that the class name, constructor, and imports were updated correctly to avoid errors. I addressed this by checking the related files and running `flutter analyze`.
+
+Another challenge was handling missing or unavailable images. Some notifications did not have assigned profile pictures, and some images could fail to load. I addressed this by adding fallback icons and image error handling in the `PostImage` and `ProfileAvatar` widgets.
+
+I also had to connect the Profile screen to the existing navigation system. I solved this by adding the `ProfileScreen` to the `PageView` in `HomeScreen`. After implementing the enhancements, I tested the application on the emulator and ran `flutter analyze` to make sure there were no errors.
+
 ## Project Assets
 
 - `assets/images/` – Contains the post image and profile avatar.

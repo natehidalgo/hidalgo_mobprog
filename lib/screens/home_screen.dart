@@ -4,6 +4,7 @@ import 'package:hidalgo_mobprog/constants.dart';
 import 'package:hidalgo_mobprog/screens/newsfeed_screen.dart';
 import 'package:hidalgo_mobprog/widgets/custom_text.dart';
 import 'package:hidalgo_mobprog/screens/notification_screen.dart';
+import 'package:hidalgo_mobprog/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,9 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
   children: <Widget>[
     const NewsfeedScreen(),
     const NotificationScreen(),
-    const Center(
-      child: Text('Profile'),
-    ),
+    const ProfileScreen(),
   ],
   onPageChanged: (page) {
     setState(() {

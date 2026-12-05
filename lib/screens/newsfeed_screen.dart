@@ -1,6 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
-import 'package:hidalgo_mobprog/widgets/newsfeed_card.dart';
+import 'package:hidalgo_mobprog/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -9,7 +9,7 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsfeedCard(
+        PostCard(
           userName: 'Steve Rogers',
           postContent: 'I can do this all day! #AvengersAssemble',
           date: 'November 1',
@@ -17,7 +17,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/cap.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Tony Stark',
           postContent: 'Sometimes you gotta run before you can walk.',
           date: 'November 2',
@@ -26,7 +26,7 @@ class NewsfeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/avatar.jpg',
           postImagePath: 'assets/images/iron_man.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Peter Parker',
           postContent: 'With great power comes great responsibility.',
           date: 'November 3',
@@ -34,7 +34,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/pete.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Natasha Romanoff',
           postContent: 'Whatever it takes.',
           date: 'November 4',
@@ -43,7 +43,7 @@ class NewsfeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/bw-avatar.jpg',
           postImagePath: 'assets/images/black_widow.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Thor Odinson',
           postContent: 'Bring me Thanos!',
           date: 'November 5',
@@ -51,7 +51,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/thor-avatar.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Bruce Banner',
           postContent: 'You wouldnt like me when Im angry.',
           date: 'November 6',
@@ -60,7 +60,7 @@ class NewsfeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/bb-avatar.jpg',
           postImagePath: 'assets/images/hulk.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Wanda Maximoff',
           postContent: 'The strongest emotions can change everything.',
           date: 'November 7',
@@ -68,7 +68,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/sw-avatar.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Clint Barton',
           postContent: 'Never miss your target.',
           date: 'November 8',
@@ -77,7 +77,7 @@ class NewsfeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/hawk-avatar.jpg',
           postImagePath: 'assets/images/hawkeye.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Sam Wilson',
           postContent: 'On your left.',
           date: 'November 9',
@@ -85,7 +85,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/falcon-avatar.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Stephen Strange',
           postContent: 'We are in the endgame now.',
           date: 'November 10',

@@ -9,51 +9,61 @@ class NotificationScreen extends StatelessWidget {
       'userName': 'Steve Rogers',
       'message': 'liked your post.',
       'date': 'Today',
+      'imagePath': 'assets/images/cap.jpg',
     },
     {
       'userName': 'Tony Stark',
       'message': 'commented on your post.',
       'date': 'Today',
+      'imagePath': 'assets/images/avatar.jpg',
     },
     {
       'userName': 'Peter Parker',
       'message': 'liked your photo.',
       'date': 'Today',
+      'imagePath': 'assets/images/pete.jpg',
     },
     {
       'userName': 'Natasha Romanoff',
       'message': 'shared your post.',
       'date': 'Today',
+      'imagePath': 'assets/images/bw-avatar.jpg',
     },
     {
       'userName': 'Thor Odinson',
       'message': 'liked your post.',
       'date': 'Today',
+      'imagePath': 'assets/images/thor-avatar.jpg',
     },
     {
       'userName': 'Bruce Banner',
       'message': 'commented on your post.',
       'date': 'Yesterday',
+      'imagePath': 'assets/images/bb-avatar.jpg',
     },
     {
       'userName': 'Wanda Maximoff',
       'message': 'liked your photo.',
       'date': 'Yesterday',
+      'imagePath': 'assets/images/sw-avatar.jpg',
     },
     {
       'userName': 'Clint Barton',
       'message': 'shared your post.',
       'date': 'Yesterday',
+      'imagePath': 'assets/images/hawk-avatar.jpg',
     },
     {
       'userName': 'Sam Wilson',
       'message': 'liked your post.',
       'date': 'Yesterday',
+      'imagePath': 'assets/images/falcon-avatar.jpg',
     },
     {
       'userName': 'Stephen Strange',
       'message': 'commented on your post.',
       'date': 'Yesterday',
+      'imagePath': 'assets/images/strange-avatar.jpg',
     },
     {
       'userName': 'Carol Danvers',
@@ -115,10 +125,11 @@ class NotificationScreen extends StatelessWidget {
         final notification = notifications[index];
 
         return NotificationWidget(
-          userName: notification['userName']!,
-          message: notification['message']!,
-          date: notification['date']!,
-        );
+  userName: notification['userName']!,
+  message: notification['message']!,
+  date: notification['date']!,
+  imagePath: notification['imagePath'],
+);
       },
     );
   }

@@ -8,7 +8,7 @@ import 'package:hidalgo_mobprog/widgets/profile_avatar.dart';
 import 'package:hidalgo_mobprog/widgets/like_button.dart';
 import 'package:hidalgo_mobprog/widgets/comment_button.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -17,7 +17,7 @@ class NewsfeedCard extends StatelessWidget {
   final String avatarPath;
   final String? postImagePath;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
