@@ -7,6 +7,7 @@ import 'package:hidalgo_mobprog/widgets/post_image.dart';
 import 'package:hidalgo_mobprog/widgets/profile_avatar.dart';
 import 'package:hidalgo_mobprog/widgets/like_button.dart';
 import 'package:hidalgo_mobprog/widgets/comment_button.dart';
+import 'package:hidalgo_mobprog/screens/detail_screen.dart';
 
 class PostCard extends StatelessWidget {
   final String userName;
@@ -28,6 +29,22 @@ class PostCard extends StatelessWidget {
     this.hasImage,
   });
 
+  void _openDetailScreen(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: userName,
+          postContent: postContent,
+          date: date,
+          numOfLikes: numOfLikes ?? 0,
+          imageUrl: hasImage == true ? postImagePath ?? '' : '',
+          profileImageUrl: avatarPath,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
@@ -42,75 +59,69 @@ class PostCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                ProfileAvatar(
-                  radius: 20,
-                  imagePath: avatarPath,
-                ),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-
-            // Post Content
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-
-            SizedBox(height: ScreenUtil().setHeight(5)),
-
-            // Post Image
-            if (hasImage == true && postImagePath != null)
-              PostImage(
-                imagePath: postImagePath,
+            InkWell(
+              onTap: () => _openDetailScreen(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      ProfileAvatar(
+                        radius: 20,
+                        imagePath: avatarPath,
+                      ),
+                      SizedBox(width: screenUtilWidth),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: userName,
+                            fontSize: screenUtilFontUserNameSize,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          Row(
+                            children: [
+                              CustomText(
+                                text: date,
+                                fontSize: ScreenUtil().setSp(12),
+                                color: Colors.grey,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(3)),
+                              Icon(
+                                Icons.public,
+                                color: Colors.grey,
+                                size: screenUtilIconSize,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      const Icon(Icons.more_horiz),
+                    ],
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  CustomText(
+                    text: postContent,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  if (hasImage == true && postImagePath != null)
+                    PostImage(imagePath: postImagePath),
+                ],
               ),
-
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 LikeButton(
                   numberOfLikes: numOfLikes ?? 0,
-                  onPressed: () {
-                    // Like button action
-                  },
+                  onPressed: () {},
                 ),
                 CommentButton(
-                  onPressed: () {
-                    // Comment button action
-                  },
+                  onPressed: () {},
                 ),
                 TextButton.icon(
                   onPressed: () {},
@@ -126,7 +137,6 @@ class PostCard extends StatelessWidget {
                 ),
               ],
             ),
-
             Row(
               children: [
                 ProfileAvatar(
@@ -159,9 +169,7 @@ class PostCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(10)),
-
             CustomText(
               text: 'View all comments',
               fontSize: ScreenUtil().setSp(12),
